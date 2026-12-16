@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ListBooksRequest;
+use App\Http\Resources\BookPriceHistoryResource;
 use App\Http\Resources\BookResource;
 use App\Models\Book;
 use Illuminate\Database\Eloquent\Builder;
@@ -35,5 +36,11 @@ class BookController extends Controller
     public function show(Book $book): BookResource
     {
         return BookResource::make($book->load(['category', 'priceHistories']));
+    }
+
+    /** GET /books/{book}/price-history: variações de preço do livro, da mais recente para a mais antiga. */
+    public function priceHistory(Book $book): AnonymousResourceCollection
+    {
+        return BookPriceHistoryResource::collection($book->priceHistories()->paginate(20));
     }
 }

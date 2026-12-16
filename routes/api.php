@@ -9,3 +9,4 @@ Route::get('/scrape/{scrapeRun}', [ScrapeController::class, 'show'])->whereUuid(
 
 Route::get('/books', [BookController::class, 'index']);
 Route::get('/books/{book}', [BookController::class, 'show'])->whereNumber('book');
+Route::get('/books/{book}/price-history', [BookController::class, 'priceHistory'])->whereNumber('book');

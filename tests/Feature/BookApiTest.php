@@ -53,6 +53,25 @@ it('mostra o detalhe do livro com o histórico de preços', function () {
         ->assertJsonPath('data.price_history.0.previous_price', '25.00');
 });
 
+it('lista o histórico de preços do livro, do mais recente para o mais antigo', function () {
+    $book = Book::factory()->create(['price' => '20.00']);
+    BookPriceHistory::factory()->for($book)->create(['price' => '25.00', 'recorded_at' => now()->subDay()]);
+    BookPriceHistory::factory()->for($book)->create(['price' => '20.00', 'previous_price' => '25.00', 'recorded_at' => now()]);
+    BookPriceHistory::factory()->create();
+
+    $this->getJson("/books/{$book->id}/price-history")
+        ->assertOk()
+        ->assertJsonCount(2, 'data')
+        ->assertJsonPath('data.0.price', '20.00')
+        ->assertJsonPath('data.0.previous_price', '25.00')
+        ->assertJsonPath('data.1.price', '25.00')
+        ->assertJsonStructure(['data' => [['price', 'previous_price', 'scrape_run_id', 'recorded_at']], 'links', 'meta']);
+});
+
+it('devolve 404 no histórico de um livro inexistente', function () {
+    $this->getJson('/books/999/price-history')->assertNotFound();
+});
+
 it('devolve 404 em JSON para livro inexistente', function () {
     $this->getJson('/books/999')->assertNotFound()->assertJsonStructure(['message']);
 });

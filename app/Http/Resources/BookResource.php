@@ -3,7 +3,6 @@
 namespace App\Http\Resources;
 
 use App\Models\Book;
-use App\Models\BookPriceHistory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,11 +25,7 @@ class BookResource extends JsonResource
                 'slug' => $this->category->slug,
             ]),
             'source_url' => $this->source_url,
-            'price_history' => $this->whenLoaded('priceHistories', fn () => $this->priceHistories->map(fn (BookPriceHistory $history) => [
-                'price' => $history->price,
-                'previous_price' => $history->previous_price,
-                'recorded_at' => $history->recorded_at?->toIso8601String(),
-            ])),
+            'price_history' => BookPriceHistoryResource::collection($this->whenLoaded('priceHistories')),
             'last_scraped_at' => $this->last_scraped_at?->toIso8601String(),
         ];
     }
