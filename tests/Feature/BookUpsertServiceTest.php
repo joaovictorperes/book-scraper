@@ -62,6 +62,21 @@ it('atualiza o preço e guarda o preço anterior no histórico', function () {
         ->and($last->previous_price)->toBe('51.77');
 });
 
+it('registra uma linha por mudança de preço, inclusive quando volta a um preço antigo', function () {
+    $service = app(BookUpsertService::class);
+
+    foreach (['20.00', '25.00', '25.00', '20.00', '30.00'] as $price) {
+        $service->upsert(bookData(['price' => $price]));
+    }
+
+    $history = BookPriceHistory::orderBy('id')->get(['price', 'previous_price']);
+
+    expect($history)->toHaveCount(4)
+        ->and($history->pluck('price')->all())->toBe(['20.00', '25.00', '20.00', '30.00'])
+        ->and($history->pluck('previous_price')->all())->toBe([null, '20.00', '25.00', '20.00'])
+        ->and(Book::sole()->price)->toBe('30.00');
+});
+
 it('conta como atualizado quando muda algo que não é o preço, sem novo histórico', function () {
     $service = app(BookUpsertService::class);
     $service->upsert(bookData());
