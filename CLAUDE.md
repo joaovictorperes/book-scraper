@@ -8,7 +8,8 @@ Plano com etapas E0–E11: https://claude.ai/artifact/2485YHZJBWGUHnRS4kFq6s · 
 - Nada sem ok do usuário: propor, esperar aprovação, então agir. O usuário roda os comandos.
 - Tudo dentro do Docker, nunca PHP/Composer no host. Ex.: `docker compose exec app php artisan test`.
 - Comandos no formato PowerShell (Windows).
-- O usuário escreve à mão o núcleo: parsers, `BookUpsertService`, scopes, migrations, ADRs e README. Aqui a IA só explica e revisa.
+- O usuário escreve à mão o núcleo: parsers, `BookUpsertService`, scopes, migrations e README. Aqui a IA só explica e revisa.
+- ADRs: a IA redige a partir das decisões do usuário, curtas e numeradas na ordem em que são escritas.
 - Registrar o uso de IA relevante em `docs/ai-log.md`.
 
 ## Decisões (detalhes nas ADRs)
@@ -20,7 +21,7 @@ Plano com etapas E0–E11: https://claude.ai/artifact/2485YHZJBWGUHnRS4kFq6s · 
 - `ParseException` falha alto; só erro de rede/HTTP conta em `books_failed`.
 - Coleta concorrente: `Cache::lock('scrape:start', 10)->get()`; sem lock, responde 409.
 
-## SOLID (pragmático, ADR 0013)
+## SOLID (pragmático, ADR 0003)
 - S: uma classe, um assunto. Fetcher só baixa, Parser só interpreta, Service só grava; Service com mais de ~5 métodos públicos ou dois assuntos se divide.
 - O: filtro novo = query scope novo, sem mexer nos outros.
 - L: o fake de `HtmlFetcher` se comporta como o real (mesmo retorno e mesmas exceções).
