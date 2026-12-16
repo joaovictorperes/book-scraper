@@ -23,13 +23,10 @@ class CatalogPageParser
             throw ParseException::missing('livros da listagem', $url);
         }
 
-        $nextHref = $doc->first('ul.pager li.next a')?->getAttribute('href');
-
         [$current, $total] = $this->pagination($doc);
 
         return new CatalogPage(
             bookUrls: $bookUrls,
-            nextPageUrl: $nextHref ? $doc->absoluteUrl($nextHref) : null,
             currentPage: $current,
             totalPages: $total,
         );

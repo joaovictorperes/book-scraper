@@ -35,11 +35,28 @@ it('ordena por preço decrescente', function () {
     $this->getJson('/books?sort=-price')->assertJsonPath('data.0.price', '30.00');
 });
 
+it('filtra só os livros com estoque', function () {
+    Book::factory()->create(['title' => 'Com Estoque', 'stock_quantity' => 3]);
+    Book::factory()->create(['title' => 'Esgotado', 'stock_quantity' => 0]);
+
+    $this->getJson('/books?in_stock=1')
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', 'Com Estoque')
+        ->assertJsonPath('data.0.in_stock', true);
+    $this->getJson('/books')->assertJsonCount(2, 'data');
+});
+
 it('valida os filtros com 422', function () {
     $this->getJson('/books?min_rating=9&sort=senha')
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['min_rating', 'sort']);
 });
+
+it('limita per_page entre 1 e 100', function (int $perPage) {
+    $this->getJson("/books?per_page={$perPage}")
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['per_page']);
+})->with([0, 101]);
 
 it('mostra o detalhe do livro com o histórico de preços', function () {
     $book = Book::factory()->create(['price' => '20.00']);

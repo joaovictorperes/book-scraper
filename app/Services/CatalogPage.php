@@ -10,7 +10,6 @@ final readonly class CatalogPage
      */
     public function __construct(
         public array $bookUrls,
-        public ?string $nextPageUrl,
         public int $currentPage,
         public int $totalPages,
     ) {}
