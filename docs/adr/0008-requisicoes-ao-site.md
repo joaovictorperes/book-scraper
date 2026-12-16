@@ -2,6 +2,7 @@
 
 - **Status:** Aceito
 - **Data:** 2026-12-16
+- **Atualizada por:** ADR 0014 e ADR 0015 (workers em paralelo e livros baixados com concorrência limitada; a pausa passou a valer por grupo de requisições)
 
 ## Contexto
 
