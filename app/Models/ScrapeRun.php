@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ScrapeStatus;
+use Database\Factories\ScrapeRunFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ScrapeRun extends Model
 {
-    /** @use HasFactory<\Database\Factories\ScrapeRunFactory> */
+    /** @use HasFactory<ScrapeRunFactory> */
     use HasFactory, HasUuids;
 
     protected $fillable = [

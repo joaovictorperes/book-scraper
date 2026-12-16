@@ -2,24 +2,25 @@
 
 namespace App\Models;
 
+use Database\Factories\BookPriceHistoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BookPriceHistory extends Model
 {
-    /** @use HasFactory<\Database\Factories\BookPriceHistoryFactory> */
+    /** @use HasFactory<BookPriceHistoryFactory> */
     use HasFactory;
 
     /** O histórico só recebe inserções; recorded_at diz quando o preço foi visto. */
     public $timestamps = false;
 
     protected $fillable = [
-        'book_id', 
-        'price', 
-        'previous_price', 
-        'scrape_run_id', 
-        'recorded_at'
+        'book_id',
+        'price',
+        'previous_price',
+        'scrape_run_id',
+        'recorded_at',
     ];
 
     protected function casts(): array
