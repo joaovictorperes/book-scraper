@@ -49,10 +49,10 @@ class CatalogPageParser
             return [1, 1];
         }
 
-        if (! preg_match('/Page\s+(\d+)\s+of\s+(\d+)/i', $text, $m)) {
+        if (! preg_match('/Page\s+(\d+)\s+of\s+(\d+)/i', $text, $matches)) {
             throw ParseException::missing('paginação', $doc->url());
         }
 
-        return [(int) $m[1], (int) $m[2]];
+        return [(int) $matches[1], (int) $matches[2]];
     }
 }

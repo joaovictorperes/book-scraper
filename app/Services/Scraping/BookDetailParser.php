@@ -65,18 +65,18 @@ class BookDetailParser
     {
         $text = str_replace('Â', '', $text);
 
-        if (! preg_match('/^\s*([£€$])\s*(\d+(?:\.\d{1,2})?)\s*$/u', $text, $m)) {
+        if (! preg_match('/^\s*([£€$])\s*(\d+(?:\.\d{1,2})?)\s*$/u', $text, $matches)) {
             throw ParseException::missing('preço', $url);
         }
 
-        return [number_format((float) $m[2], 2, '.', ''), self::CURRENCIES[$m[1]]];
+        return [number_format((float) $matches[2], 2, '.', ''), self::CURRENCIES[$matches[1]]];
     }
 
     /** "In stock (22 available)" vira 22; "Out of stock" vira 0. */
     private function stock(string $availability, string $url): int
     {
-        if (preg_match('/\((\d+)\s+available\)/i', $availability, $m)) {
-            return (int) $m[1];
+        if (preg_match('/\((\d+)\s+available\)/i', $availability, $matches)) {
+            return (int) $matches[1];
         }
 
         if (stripos($availability, 'out of stock') !== false) {

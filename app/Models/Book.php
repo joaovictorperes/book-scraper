@@ -55,7 +55,7 @@ class Book extends Model
     /** Filtra pelo slug da categoria, por exemplo "travel". */
     public function scopeInCategory(Builder $query, string $slug): void
     {
-        $query->whereHas('category', fn (Builder $q) => $q->where('slug', $slug));
+        $query->whereHas('category', fn (Builder $category) => $category->where('slug', $slug));
     }
 
     public function scopeMinPrice(Builder $query, string $price): void
