@@ -10,6 +10,7 @@ services:
         <<: *app
         command: >
             sh -c "set -e;
+            touch storage/logs/laravel.log;
             chmod -R a+rwX storage bootstrap/cache;
             [ -f vendor/autoload.php ] || composer install --no-interaction --prefer-dist;
             [ -f .env ] || cp .env.example .env;
@@ -28,8 +29,30 @@ services:
 
     worker:
         <<: *app
-        command: php artisan queue:work --max-jobs=500 --max-time=3600 --tries=3
-        mem_limit: 512m
+        # O Horizon gerencia os processos que consomem a fila (4 por padrão, em config/horizon.php)
+        # e oferece um painel em /horizon com jobs, falhas e tempos de execução.
+        command: php artisan horizon
+        # Mesmo usuário do PHP-FPM, para os dois conseguirem escrever no mesmo log.
+        user: www-data
+        environment:
+            # Logs também no stderr, para aparecerem em "docker compose logs -f worker".
+            LOG_STACK: single,stderr
+            # Maior que o timeout do job (300s), para a fila não entregar o mesmo job a outro processo.
+            REDIS_QUEUE_RETRY_AFTER: 330
+        # 4 processos de até 128 MB, mais o processo mestre do Horizon.
+        mem_limit: 768m
+        # Tempo para o Horizon terminar os jobs em andamento ao receber SIGTERM, antes do SIGKILL.
+        stop_grace_period: 30s
+        depends_on:
+            setup: { condition: service_completed_successfully }
+            redis: { condition: service_healthy }
+        restart: unless-stopped
+
+    scheduler:
+        <<: *app
+        # Roda as tarefas agendadas de routes/console.php (hoje, o snapshot de métricas do Horizon).
+        command: php artisan schedule:work
+        user: www-data
         depends_on:
             setup: { condition: service_completed_successfully }
             redis: { condition: service_healthy }

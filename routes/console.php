@@ -1,8 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Guarda a cada 5 minutos uma foto da vazão e do tempo dos jobs, para a aba Metrics do Horizon.
+Schedule::command('horizon:snapshot')->everyFiveMinutes();
