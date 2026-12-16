@@ -87,10 +87,10 @@ paths:
       parameters:
         - { name: title, in: query, description: Parte do título, schema: { type: string, maxLength: 255 }, example: attic }
         - { name: category, in: query, description: Slug da categoria, schema: { type: string, maxLength: 120 }, example: travel }
-        - { name: min_price, in: query, description: Preço mínimo em libras, schema: { type: number, minimum: 0 }, example: 10 }
-        - { name: max_price, in: query, description: Preço máximo em libras, schema: { type: number, minimum: 0 }, example: 20 }
+        - { name: min_price, in: query, description: 'Preço mínimo em libras, até 2 casas decimais', schema: { type: number, minimum: 0, multipleOf: 0.01 }, example: 10 }
+        - { name: max_price, in: query, description: 'Preço máximo em libras, até 2 casas decimais', schema: { type: number, minimum: 0, multipleOf: 0.01 }, example: 20 }
         - { name: min_rating, in: query, description: Nota mínima, schema: { type: integer, minimum: 1, maximum: 5 }, example: 4 }
-        - { name: in_stock, in: query, description: Só livros com estoque, schema: { type: boolean }, example: true }
+        - { name: in_stock, in: query, description: '1 para só livros com estoque; 0 não filtra', schema: { type: integer, enum: [0, 1] }, example: 1 }
         - name: sort
           in: query
           description: Campo de ordenação; o prefixo `-` inverte a ordem
@@ -235,6 +235,15 @@ components:
         current_page: { type: integer }
         from: { type: integer, nullable: true }
         last_page: { type: integer }
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              url: { type: string, format: uri, nullable: true }
+              label: { type: string }
+              page: { type: integer, nullable: true }
+              active: { type: boolean }
         path: { type: string, format: uri }
         per_page: { type: integer }
         to: { type: integer, nullable: true }
