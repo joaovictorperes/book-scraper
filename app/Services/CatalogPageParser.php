@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Services\Scraping;
+namespace App\Services;
 
-use App\Data\CatalogPage;
 use App\Exceptions\ParseException;
 
 /** Interpreta uma página da listagem do catálogo. Só lê HTML, não baixa nada. */

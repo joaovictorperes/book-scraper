@@ -1,7 +1,7 @@
 <?php
 
 use App\Exceptions\ParseException;
-use App\Services\Scraping\CatalogPageParser;
+use App\Services\CatalogPageParser;
 
 it('extrai os 20 livros da primeira página com URLs absolutas', function () {
     $page = (new CatalogPageParser)->parse(htmlFixture('catalog-page-1.html'), 'https://books.toscrape.com/index.html');

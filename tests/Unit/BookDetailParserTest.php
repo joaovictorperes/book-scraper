@@ -1,7 +1,7 @@
 <?php
 
 use App\Exceptions\ParseException;
-use App\Services\Scraping\BookDetailParser;
+use App\Services\BookDetailParser;
 
 const DETAIL_URL = 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html';
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Services;
 
 /** Dados de um livro extraídos da página de detalhe, já normalizados. */
 final readonly class BookData

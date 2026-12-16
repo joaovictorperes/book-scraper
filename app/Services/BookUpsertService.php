@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Data\BookData;
 use App\Enums\UpsertResult;
 use App\Models\Book;
 use App\Models\BookPriceHistory;
@@ -16,12 +15,17 @@ class BookUpsertService
 {
     public function upsert(BookData $data, ?ScrapeRun $run = null): UpsertResult
     {
-        return DB::transaction(function () use ($data, $run) {
-            $category = Category::firstOrCreate(
-                ['slug' => Str::slug($data->categoryName)],
-                ['name' => $data->categoryName],
-            );
+        // Fora da transação de propósito: com autocommit, se outro worker criar a mesma categoria
+        // ao mesmo tempo, o firstOrCreate captura a chave duplicada e relê a linha já gravada.
+        // Dentro da transação (REPEATABLE READ), essa releitura não enxergaria a linha nova.
+        $category = Category::firstOrCreate(
+            ['slug' => Str::slug($data->categoryName)],
+            ['name' => $data->categoryName],
+        );
 
+        // Com vários workers, dois inserts no mesmo intervalo de UPC podem gerar deadlock no MySQL;
+        // o Laravel refaz a transação inteira, e o resultado continua correto.
+        return DB::transaction(function () use ($data, $run, $category) {
             // Trava a linha do livro, se existir, para duas coletas não gravarem ao mesmo tempo.
             $book = Book::where('upc', $data->upc)->lockForUpdate()->first() ?? new Book(['upc' => $data->upc]);
             $previousPrice = $book->exists ? $book->price : null;
@@ -57,6 +61,6 @@ class BookUpsertService
             }
 
             return $result;
-        });
+        }, attempts: 3);
     }
 }

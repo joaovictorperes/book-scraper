@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Services\Scraping;
+namespace App\Services;
 
 use App\Exceptions\ParseException;
 use Dom\Element;
 use Dom\HTMLDocument;
+use Uri\WhatWg\Url;
 
 /**
  * Pequeno apoio sobre o parser HTML5 nativo do PHP 8.4+ (Dom\HTMLDocument),
@@ -42,10 +43,10 @@ final class HtmlPage
         return $text;
     }
 
-    /** Resolve um href relativo contra a URL da página. */
+    /** Resolve um href relativo ("../../page-2.html") contra a URL da página, como o navegador faz. */
     public function absoluteUrl(string $href): string
     {
-        return UrlResolver::resolve($this->url, $href);
+        return Url::parse($href, Url::parse($this->url))->toAsciiString();
     }
 
     public function url(): string

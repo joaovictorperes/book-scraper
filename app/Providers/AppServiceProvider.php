@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Contracts\HtmlFetcher;
-use App\Services\Scraping\HttpHtmlFetcher;
+use App\Services\HtmlFetcher;
+use App\Services\HttpHtmlFetcher;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,6 +15,7 @@ class AppServiceProvider extends ServiceProvider
             timeout: config('scraper.timeout'),
             retries: config('scraper.retries'),
             userAgent: config('scraper.user_agent'),
+            concurrency: config('scraper.concurrency'),
         ));
     }
 

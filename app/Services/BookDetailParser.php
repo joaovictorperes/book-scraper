@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Services\Scraping;
+namespace App\Services;
 
-use App\Data\BookData;
 use App\Exceptions\ParseException;
 
 /** Interpreta a página de detalhe de um livro. Só lê HTML, não baixa nada. */

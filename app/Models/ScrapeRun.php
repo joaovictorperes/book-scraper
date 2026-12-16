@@ -59,6 +59,24 @@ class ScrapeRun extends Model
         return $this->hasMany(BookPriceHistory::class);
     }
 
+    /**
+     * Marca como falha a coleta pendente ou rodando que ficou sem progresso, por exemplo
+     * depois de um "docker compose down" no meio da coleta. Sem isso, todo POST /scrape daria 409.
+     */
+    public static function failStaleRuns(): int
+    {
+        $minutes = (int) config('scraper.stale_after_minutes');
+
+        return static::query()
+            ->whereIn('status', [ScrapeStatus::Pending, ScrapeStatus::Running])
+            ->where('updated_at', '<', now()->subMinutes($minutes))
+            ->update([
+                'status' => ScrapeStatus::Failed,
+                'error_message' => "Coleta abandonada: sem progresso por mais de {$minutes} minutos.",
+                'finished_at' => now(),
+            ]);
+    }
+
     public static function hasActiveRun(): bool
     {
         return static::query()

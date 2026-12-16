@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Services;
 
 /** Resultado de uma página da listagem: links dos livros e paginação. */
 final readonly class CatalogPage

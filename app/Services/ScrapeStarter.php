@@ -20,6 +20,8 @@ class ScrapeStarter
         }
 
         try {
+            ScrapeRun::failStaleRuns();
+
             if (ScrapeRun::hasActiveRun()) {
                 throw new ScrapeAlreadyRunningException;
             }

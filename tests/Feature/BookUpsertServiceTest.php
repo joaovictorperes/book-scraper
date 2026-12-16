@@ -1,11 +1,11 @@
 <?php
 
-use App\Data\BookData;
 use App\Enums\UpsertResult;
 use App\Models\Book;
 use App\Models\BookPriceHistory;
 use App\Models\Category;
 use App\Models\ScrapeRun;
+use App\Services\BookData;
 use App\Services\BookUpsertService;
 
 function bookData(array $overrides = []): BookData
