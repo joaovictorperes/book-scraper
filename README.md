@@ -12,7 +12,7 @@ Pré-requisito: Docker com o Compose. Não é preciso ter PHP nem Composer na m�
 docker compose up -d --build
 ```
 
-Na primeira subida, o serviço `setup` instala as dependências, cria o `.env`, gera a chave da aplicação, libera a escrita em `storage/` e roda as migrations. A API fica em **http://localhost:8080**, e o `worker` sobe o Laravel Horizon, que começa a consumir a fila. O painel web fica em **/dashboard** e o painel da fila, em **/horizon**. O serviço `scheduler` roda as tarefas agendadas, hoje só a coleta de métricas do Horizon.
+As dependências do Composer são instaladas no build da imagem e ficam num volume do Docker (`vendor`), e não na pasta do projeto: no Windows e no Mac, ler e gravar milhares de arquivos na pasta montada deixaria a subida e cada requisição lentas. Na primeira subida, o serviço `setup` confere as dependências, cria o `.env`, gera a chave da aplicação, libera a escrita em `storage/` e roda as migrations. A API fica em **http://localhost:8080**, e o `worker` sobe o Laravel Horizon, que começa a consumir a fila. O painel web fica em **/dashboard** e o painel da fila, em **/horizon**. O serviço `scheduler` roda as tarefas agendadas, hoje só a coleta de métricas do Horizon.
 
 Para rodar os testes, que não acessam a internet:
 
