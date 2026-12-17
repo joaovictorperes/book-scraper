@@ -84,7 +84,9 @@ services:
             - mysql-data:/var/lib/mysql
             - ./docker/mysql/init-testing-db.sql:/docker-entrypoint-initdb.d/01-testing-db.sql:ro
         healthcheck:
-            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            # Pela rede (127.0.0.1), não pelo socket: na primeira inicialização o MySQL sobe um servidor
+            # temporário só com socket para criar o banco, e o ping por "localhost" passaria cedo demais.
+            test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
             interval: 5s
             retries: 20
 
