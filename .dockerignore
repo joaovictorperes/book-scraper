@@ -1,0 +1,4 @@
+# O build só copia composer.json e composer.lock; o resto do projeto é montado no container.
+*
+!composer.json
+!composer.lock

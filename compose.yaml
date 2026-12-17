@@ -1,9 +1,13 @@
 x-app: &app
     build:
-        context: ./docker/php
+        context: .
+        dockerfile: docker/php/Dockerfile
     image: scraper-books/app
     volumes:
         - .:/var/www/html
+        # O vendor fica num volume do Docker, preenchido a partir da imagem na primeira subida,
+        # em vez da pasta do projeto: no Windows e no Mac, ler e gravar na pasta montada é lento.
+        - vendor:/var/www/html/vendor
 
 services:
     setup:
@@ -12,7 +16,7 @@ services:
             sh -c "set -e;
             touch storage/logs/laravel.log;
             chmod -R a+rwX storage bootstrap/cache;
-            [ -f vendor/autoload.php ] || composer install --no-interaction --prefer-dist;
+            composer install --no-interaction --prefer-dist;
             [ -f .env ] || cp .env.example .env;
             grep -q '^APP_KEY=base64' .env || php artisan key:generate --force;
             php artisan migrate --force"
@@ -102,3 +106,4 @@ services:
 
 volumes:
     mysql-data:
+    vendor:
