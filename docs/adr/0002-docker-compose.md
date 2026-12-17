@@ -1,6 +1,6 @@
 # ADR-0002: Subir o ambiente com Docker Compose
 
-- **Status:** Aceito
+- **Status:** Aceito, atualizada pela [ADR-0018](0018-dependencias-no-build-da-imagem.md)
 - **Data:** 2026-12-15
 
 ## Contexto

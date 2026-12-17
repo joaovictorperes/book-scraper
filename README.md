@@ -215,6 +215,7 @@ As decisões estão registradas como ADRs curtas em [`docs/adr`](docs/adr):
 | [0015](docs/adr/0015-requisicoes-concorrentes-por-pagina.md) | Livros de cada página baixados com concorrência limitada |
 | [0016](docs/adr/0016-horizon.md) | Workers da fila gerenciados pelo Laravel Horizon |
 | [0017](docs/adr/0017-estrutura-de-pastas-enxuta.md) | Só as pastas padrão do Laravel |
+| [0018](docs/adr/0018-dependencias-no-build-da-imagem.md) | Dependências instaladas no build da imagem, com o `vendor` num volume |
 
 ## Testes
 
